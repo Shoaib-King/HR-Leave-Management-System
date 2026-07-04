@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>Reject Leave Request</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Reject Reason</mat-label>
+      <textarea matInput rows="3" formControlName="rejectReason"></textarea>
+      <mat-error>Reject reason is required</mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="warn" type="button" (click)="confirm()">Reject</button>
+</mat-dialog-actions>

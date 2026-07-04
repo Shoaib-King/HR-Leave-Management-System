@@ -1,0 +1,42 @@
+<h2 mat-dialog-title>Create Settlement</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="form-container">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Employee</mat-label>
+      <mat-select formControlName="employeeId">
+        <mat-option *ngFor="let employee of data.employees" [value]="employee.employeeId">
+          {{ employee.employeeName }}
+        </mat-option>
+      </mat-select>
+      <mat-error>Employee is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Leave Type</mat-label>
+      <mat-select formControlName="leaveTypeId">
+        <mat-option *ngFor="let leaveType of data.leaveTypes" [value]="leaveType.id">
+          {{ leaveType.name }}
+        </mat-option>
+      </mat-select>
+      <mat-error>Leave type is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Adjustment</mat-label>
+      <input matInput type="number" formControlName="adjustment" />
+      <mat-error>Adjustment is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Remarks</mat-label>
+      <textarea matInput rows="3" formControlName="remarks"></textarea>
+      <mat-error>Remarks are required</mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" type="button" (click)="save()">Create</button>
+</mat-dialog-actions>

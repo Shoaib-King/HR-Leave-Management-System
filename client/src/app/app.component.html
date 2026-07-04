@@ -1,0 +1,34 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="opened = !opened">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>HR Leave Management</span>
+  <span class="toolbar-spacer"></span>
+</mat-toolbar>
+
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav mode="side" [opened]="opened">
+    <mat-nav-list>
+      <a mat-list-item routerLink="/leave-types" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>category</mat-icon>
+        <span matListItemTitle>Leave Types</span>
+      </a>
+      <a mat-list-item routerLink="/leave-requests" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>event_note</mat-icon>
+        <span matListItemTitle>Leave Requests</span>
+      </a>
+      <a mat-list-item routerLink="/leave-balances" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>account_balance_wallet</mat-icon>
+        <span matListItemTitle>Leave Balances</span>
+      </a>
+      <a mat-list-item routerLink="/leave-settlements" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>payments</mat-icon>
+        <span matListItemTitle>Leave Settlements</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>

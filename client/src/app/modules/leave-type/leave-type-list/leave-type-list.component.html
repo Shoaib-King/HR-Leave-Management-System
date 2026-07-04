@@ -1,0 +1,66 @@
+<div class="page-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Leave Types</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="toolbar-row">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search</mat-label>
+          <input matInput [(ngModel)]="searchTerm" (keyup)="applyFilter()" />
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" (click)="openCreateDialog()">
+          <mat-icon>add</mat-icon>
+          Add Leave Type
+        </button>
+      </div>
+
+      <div class="loading-container" *ngIf="loading">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+
+      <table mat-table [dataSource]="dataSource" class="full-width" *ngIf="!loading">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let row">{{ row.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="defaultBalance">
+          <th mat-header-cell *matHeaderCellDef>Default Balance</th>
+          <td mat-cell *matCellDef="let row">{{ row.defaultBalance }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="isAccrued">
+          <th mat-header-cell *matHeaderCellDef>Is Accrued</th>
+          <td mat-cell *matCellDef="let row">{{ row.isAccrued ? 'Yes' : 'No' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="accrualRate">
+          <th mat-header-cell *matHeaderCellDef>Accrual Rate</th>
+          <td mat-cell *matCellDef="let row">{{ row.accrualRate ?? '-' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let row">
+            <div class="actions-cell">
+              <button mat-icon-button color="primary" (click)="openEditDialog(row)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="deleteLeaveType(row.id)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+
+      <mat-paginator [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons></mat-paginator>
+    </mat-card-content>
+  </mat-card>
+</div>

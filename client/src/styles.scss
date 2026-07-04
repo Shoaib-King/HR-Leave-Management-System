@@ -1,0 +1,48 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.page-container {
+  padding: 24px;
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+mat-card {
+  margin-bottom: 16px;
+}
+
+.search-field {
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 16px;
+}
+
+.status-approved {
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+.status-rejected {
+  color: #c62828;
+  font-weight: 500;
+}
+
+.status-pending {
+  color: #ef6c00;
+  font-weight: 500;
+}

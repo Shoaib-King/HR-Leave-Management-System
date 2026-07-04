@@ -1,0 +1,29 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# Logs
+*.log
+
+# User files
+*.user
+*.suo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Packages
+*.nupkg

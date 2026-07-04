@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  height: 100vh;
+}
+
+.sidenav-container {
+  height: calc(100vh - 64px);
+}
+
+mat-sidenav {
+  width: 260px;
+}
+
+.active-link {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+mat-nav-list a {
+  display: flex;
+  align-items: center;
+}
